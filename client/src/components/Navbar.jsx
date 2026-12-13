@@ -7,7 +7,7 @@ import { ease, spring } from '../lib/motion.js';
 import { lockScroll } from '../lib/lenis.js';
 
 export default function Navbar() {
-  const { user, isAdmin, logout } = useAuth();
+  const { user, logout } = useAuth();
   const { cart } = useCart();
   const navigate = useNavigate();
   const location = useLocation();
@@ -35,7 +35,8 @@ export default function Navbar() {
     { to: '/catalogue', label: 'La carte' },
     { to: '/atelier', label: 'L’atelier' },
     { to: '/commandes', label: 'Mes commandes' },
-    ...(isAdmin ? [{ to: '/admin', label: 'Admin' }] : []),
+    // L'espace admin n'est pas affiché : il reste accessible uniquement en
+    // tapant /admin et en se connectant avec le compte administrateur privé.
   ];
 
   return (

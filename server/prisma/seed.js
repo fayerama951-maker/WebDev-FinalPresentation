@@ -165,13 +165,18 @@ const products = [
 
 async function main() {
   // Comptes de démonstration (écrasés à chaque seed pour rester prévisibles).
-  const adminHash = await hashPassword('Admin123!');
+  const adminPassword = process.env.ADMIN_PASSWORD;
+  if (!adminPassword) {
+    console.warn('[seed] ADMIN_PASSWORD absent : le compte admin existant n\'est pas modifié.');
+  }
+  const adminHash = adminPassword ? await hashPassword(adminPassword) : null;
   const clientHash = await hashPassword('Client123!');
 
+  // Si ADMIN_PASSWORD est absent, l'admin n'est pas (re)créé ni modifié.
   for (const [email, name, role, passwordHash] of [
     ['admin@atelierparsine.fr', 'Administratrice AtelierParsine', 'ADMIN', adminHash],
     ['client@atelierparsine.fr', 'Cliente démo', 'CLIENT', clientHash],
-  ]) {
+  ].filter((row) => row[3])) {
     await prisma.user.upsert({
       where: { email },
       update: { name, role, passwordHash },

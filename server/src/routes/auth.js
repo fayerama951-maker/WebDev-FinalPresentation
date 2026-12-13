@@ -89,6 +89,17 @@ authRouter.post('/forgot-password', validate(forgotSchema), async (req, res, nex
       return res.json({ message: 'Si cet email existe, un lien a été généré.' });
     }
 
+    // Sécurité : le lien de réinitialisation n'est renvoyé que pour les comptes
+    // clients (démo). Pour un compte ADMIN, il faut fournir le secret
+    // ADMIN_RECOVERY_KEY dans l'en-tête `x-admin-recovery-key` : sans cela,
+    // n'importe qui pourrait prendre le contrôle de l'espace d'administration.
+    const ownerKey = req.get('x-admin-recovery-key');
+    const isOwner = Boolean(process.env.ADMIN_RECOVERY_KEY) && ownerKey === process.env.ADMIN_RECOVERY_KEY;
+
+    if (user.role === 'ADMIN' && !isOwner) {
+      return res.json({ message: 'Si cet email existe, un lien a été généré.' });
+    }
+
     const token = generateResetToken();
     await prisma.user.update({
       where: { id: user.id },

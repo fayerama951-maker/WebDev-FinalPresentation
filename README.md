@@ -27,7 +27,7 @@ Application web fullstack pour la boulangerie **AtelierParsine** : vitrine chale
 ## 2. Fonctionnalités
 
 - **Accueil** : écran d'ouverture, hero avec les photos de l'atelier, section où le défilement remplit un tiramisu couche par couche puis sépare les couches.
-- **Inscription & connexion** : mot de passe haché avec bcrypt, JWT signé conservé dans `localStorage`. Les deux comptes de démonstration sont affichés sur la page de connexion (un clic pour entrer).
+- **Inscription & connexion** : mot de passe haché avec bcrypt, JWT signé conservé dans `localStorage`. Le compte client de démonstration est affiché sur la page de connexion (un clic pour entrer). Le compte administrateur est privé.
 - **Autorisation** : rôles `CLIENT` et `ADMIN`, contrôlés côté serveur (`requireAdmin`) **et** côté front (`ProtectedRoute`).
 - **Catalogue** : 7 produits, filtres famille/format, badge **« Rupture de stock · Out of stock »** dès que `stock = 0`.
 - **Animation des tiramisus** : la barquette transparente dessinée en SVG ; chaque ingrédient y est versé (poche à douille, filet, pluie d'éclats, boudoirs) et la couche monte. Les couches se séparent ensuite, chacune reliée à son étiquette (français + anglais).
@@ -93,12 +93,15 @@ AdjaProject/
 - **Base Neon** : projet `atelierparsine`, base `neondb`, région `aws-us-west-2`.
 - **API** : https://atelierparsine-api-seven.vercel.app
 - **Front** : https://atelierparsine-eight.vercel.app
-- **Comptes de démonstration** (affichés sur la page de connexion) :
+- **Comptes de démonstration** (seul le compte client est affiché sur la page de connexion) :
 
 | Rôle | Email | Mot de passe |
 |---|---|---|
 | Cliente | `client@atelierparsine.fr` | `Client123!` |
-| Admin | `admin@atelierparsine.fr` | `Admin123!` |
+
+> L'accès administrateur est **privé** : le lien `Admin` n'est plus affiché dans la navigation,
+> le compte n'est pas listé sur la page de connexion, et son mot de passe n'est pas dans ce dépôt.
+> L'espace reste joignable en tapant directement `/admin` après connexion avec le compte administrateur.
 
 ---
 
@@ -112,7 +115,7 @@ AdjaProject/
 6. Boîte de choux → cliquer sur les 6 choux pour voir les 3 garnitures.
 7. Ajouter au panier → `/panier` → quantités → « Passer commande » → transaction Prisma + stock décrémenté.
 8. « Mes commandes » → statut de la commande.
-9. Se connecter en admin → `/admin` → stocks, rupture, statuts.
+9. Se connecter avec le compte administrateur (privé, non communiqué) → `/admin` → stocks, rupture, statuts.
 10. **Bonus** : `/forgot-password` → `client@atelierparsine.fr` → lien affiché → nouveau mot de passe → reconnexion.
 
 ---
@@ -145,7 +148,7 @@ AdjaProject/
 ## 7. Déploiement (ce qui a été fait)
 
 1. **Neon** : création du projet PostgreSQL `atelierparsine`, puis `npx prisma migrate deploy` et `npm run seed`.
-2. **API Vercel** : projet `atelierparsine-api-seven`, `rootDir: server`. `server/api/index.js` exporte l'app Express ; `server/vercel.json` réécrit toutes les routes vers cette fonction. Variables : `DATABASE_URL` (poolée), `DIRECT_URL`, `JWT_SECRET`, `CLIENT_URL`, `NODE_ENV`.
+2. **API Vercel** : projet `atelierparsine-api-seven`, `rootDir: server`. `server/api/index.js` exporte l'app Express ; `server/vercel.json` réécrit toutes les routes vers cette fonction. Variables : `DATABASE_URL` (poolée), `DIRECT_URL`, `JWT_SECRET`, `CLIENT_URL`, `NODE_ENV`, `ADMIN_RECOVERY_KEY`.
 3. **Front Vercel** : projet `atelierparsine-eight`, `rootDir: client`, variable `VITE_API_URL=https://atelierparsine-api-seven.vercel.app`. `client/vercel.json` réécrit les routes SPA vers `index.html`.
 4. **Domaine** : `atelierparsine-eight.vercel.app` (domaine Vercel par défaut). L'ancien domaine `atelierparsine.utachi.website` n'est plus utilisé.
 
@@ -185,7 +188,7 @@ Depuis l'admin : **Modifier** → **Choisir une photo** (ou glisser l'image). La
 ## 10. Sécurité & points à expliquer
 
 - **JWT dans `localStorage`** : simple et lisible pour une démo ; en production stricte, cookie `httpOnly` + CSRF.
-- **Bonus reset** : le lien est affiché volontairement pour la démonstration. En production réelle, il doit partir par e-mail. Le jeton brut n'est jamais stocké : seule son empreinte SHA-256 est en base.
+- **Bonus reset** : le lien est affiché volontairement pour la démonstration, **sauf pour les comptes ADMIN** : sans le secret `ADMIN_RECOVERY_KEY` (en-tête `x-admin-recovery-key`), aucun lien n'est renvoyé pour l'administrateur, sinon n'importe qui pourrait réinitialiser son mot de passe. Le jeton brut n'est jamais stocké : seule son empreinte SHA-256 est en base.
 - **Validation Zod**, **rate limit** sur `/api/auth`, **bcrypt**, **Helmet**, **CORS** sur le domaine autorisé.
 - **Transactions Prisma** : stock et commande cohérents (tout ou rien).
 - Pas de paiement en ligne : la commande reste au statut « En attente ».

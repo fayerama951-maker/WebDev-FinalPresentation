@@ -6,9 +6,9 @@ import { errorMessage } from '../utils/format.js';
 import AuthLayout, { Field } from '../components/AuthLayout.jsx';
 
 // Comptes créés par le seed (server/prisma/seed.js).
+// Seul le compte client est public : l'accès administrateur est privé.
 const DEMO = [
   { role: 'Cliente', title: 'Compte client', email: 'client@atelierparsine.fr', password: 'Client123!', hint: 'Carte, panier, commandes' },
-  { role: 'Admin', title: 'Compte administratrice', email: 'admin@atelierparsine.fr', password: 'Admin123!', hint: 'Stocks, ruptures, statuts' },
 ];
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
