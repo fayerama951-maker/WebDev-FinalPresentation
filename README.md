@@ -3,7 +3,7 @@
 Application web fullstack pour la boulangerie **AtelierParsine** : vitrine chaleureuse, catalogue, animation « éclatée » des couches, comptes clients, panier par utilisateur, commandes, espace administrateur, et parcours « mot de passe oublié » pour la démonstration. 
 
 **🌐 Application en ligne :** https://atelierparsine-web.vercel.app  
-**🔌 API REST :** https://atelierparsine-api-two.vercel.app
+
 
 > **Langue :** interface en français (détails des couches aussi en anglais) · **Prix :** FCFA · **Charte :** violet clair & blanc.
 
