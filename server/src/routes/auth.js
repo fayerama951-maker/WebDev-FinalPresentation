@@ -109,7 +109,9 @@ authRouter.post('/forgot-password', validate(forgotSchema), async (req, res, nex
       },
     });
 
-    const clientUrl = process.env.CLIENT_URL || 'http://localhost:5173';
+    // CLIENT_URL peut contenir plusieurs origines séparées par des virgules
+    // (voir app.js) : on prend la première pour construire le lien de reset.
+    const clientUrl = (process.env.CLIENT_URL || 'http://localhost:5173').split(',')[0].trim();
     const devResetLink = `${clientUrl}/reset-password?token=${token}`;
 
     // Démo : on affiche le lien dans la console du back ET dans la réponse.
