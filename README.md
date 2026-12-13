@@ -3,7 +3,6 @@
 Application web fullstack pour la boulangerie **AtelierParsine** : vitrine chaleureuse, catalogue, animation « éclatée » des couches, comptes clients, panier par utilisateur, commandes, espace administrateur, et parcours « mot de passe oublié » pour la démonstration. 
 
 **🌐 Application en ligne : https://atelierparsine.utachi.website**  
-**📦 Dépôt GitHub : https://github.com/utachicodes/atelierparsine**
 
 > **Langue :** interface en français (détails des couches aussi en anglais) · **Prix :** FCFA · **Charte :** violet clair & blanc.
 
