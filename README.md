@@ -2,8 +2,8 @@
 
 Application web fullstack pour la boulangerie **AtelierParsine** : vitrine chaleureuse, catalogue, animation « éclatée » des couches, comptes clients, panier par utilisateur, commandes, espace administrateur, et parcours « mot de passe oublié » pour la démonstration. 
 
-**🌐 Application en ligne :** https://atelierparsine-eight.vercel.app  
-**🔌 API REST :** https://atelierparsine-api-seven.vercel.app
+**🌐 Application en ligne :** https://atelierparsine-web.vercel.app  
+**🔌 API REST :** https://atelierparsine-api-two.vercel.app
 
 > **Langue :** interface en français (détails des couches aussi en anglais) · **Prix :** FCFA · **Charte :** violet clair & blanc.
 
@@ -90,9 +90,9 @@ AdjaProject/
 
 ## 4. Données de production
 
-- **Base Neon** : projet `atelierparsine`, base `neondb`, région `aws-us-west-2`.
-- **API** : https://atelierparsine-api-seven.vercel.app
-- **Front** : https://atelierparsine-eight.vercel.app
+- **Base Neon** : ressource `atelierparsine-db` (intégration Neon du Vercel Marketplace, compte `arapf`), base `neondb`, région `aws-us-east-1`.
+- **API** : https://atelierparsine-api-two.vercel.app
+- **Front** : https://atelierparsine-web.vercel.app
 - **Comptes de démonstration** (seul le compte client est affiché sur la page de connexion) :
 
 | Rôle | Email | Mot de passe |
@@ -107,7 +107,7 @@ AdjaProject/
 
 ## 5. Démonstration (15 minutes)
 
-1. **https://atelierparsine-eight.vercel.app** → accueil chaleureux → « Entrer dans l'atelier » → créer un compte / se connecter.
+1. **https://atelierparsine-web.vercel.app** → accueil chaleureux → « Entrer dans l'atelier » → créer un compte / se connecter.
 2. Connexion avec le compte client.
 3. Catalogue → filtrer « Tiramisu » puis « Pot 380 ml ».
 4. Ouvrir le Tiramisu Oreo 380 ml → les couches se séparent : 3 boudoirs, chocolat, Oreo, chantilly, 3 boudoirs, chantilly, Oreo entier. Cliquer « Réassembler », « Éclater », survoler une couche, « Rejouer ».
@@ -147,19 +147,20 @@ AdjaProject/
 
 ## 7. Déploiement (ce qui a été fait)
 
-1. **Neon** : création du projet PostgreSQL `atelierparsine`, puis `npx prisma migrate deploy` et `npm run seed`.
-2. **API Vercel** : projet `atelierparsine-api-seven`, `rootDir: server`. `server/api/index.js` exporte l'app Express ; `server/vercel.json` réécrit toutes les routes vers cette fonction. Variables : `DATABASE_URL` (poolée), `DIRECT_URL`, `JWT_SECRET`, `CLIENT_URL`, `NODE_ENV`, `ADMIN_RECOVERY_KEY`.
-3. **Front Vercel** : projet `atelierparsine-eight`, `rootDir: client`, variable `VITE_API_URL=https://atelierparsine-api-seven.vercel.app`. `client/vercel.json` réécrit les routes SPA vers `index.html`.
-4. **Domaine** : `atelierparsine-eight.vercel.app` (domaine Vercel par défaut). L'ancien domaine `atelierparsine.utachi.website` n'est plus utilisé.
+1. **Neon** : ressource PostgreSQL `atelierparsine-db` créée depuis le Vercel Marketplace (`vercel integration add neon`) et connectée au projet API. Elle fournit `DATABASE_URL` (poolée) et `DATABASE_URL_UNPOOLED` (directe, recopiée dans `DIRECT_URL`). Migrations et données :
+   `npx prisma migrate deploy` puis `ADMIN_PASSWORD=… npm run seed`.
+2. **API Vercel** : projet `atelierparsine-api` (`rootDir: server`, compte `arapf`). `server/api/index.js` exporte l'app Express ; `server/vercel.json` réécrit toutes les routes vers cette fonction. Variables : `DATABASE_URL` (poolée), `DIRECT_URL`, `JWT_SECRET`, `CLIENT_URL`, `NODE_ENV`, `ADMIN_RECOVERY_KEY`.
+3. **Front Vercel** : projet `atelierparsine-web` (`rootDir: client`, compte `arapf`), variable `VITE_API_URL=https://atelierparsine-api-two.vercel.app`. `client/vercel.json` réécrit les routes SPA vers `index.html`.
+4. **Domaines** : `atelierparsine-web.vercel.app` (front) et `atelierparsine-api-two.vercel.app` (API).
 
-Les deux projets Vercel sont reliés au dépôt GitHub (`rootDirectory` : `client` et `server`) : **chaque push sur `main` redéploie le front et l'API**. Les autres branches donnent des déploiements de prévisualisation.
+Les deux projets sont reliés au dépôt GitHub (`rootDirectory` : `client` et `server`) : **chaque push sur `main` redéploie le front et l'API**. Les autres branches produisent des déploiements de prévisualisation.
 
-Redéploiement manuel, depuis la racine du dépôt si besoin :
+> ⚠️ Les anciens projets `atelierparsine-eight` / `atelierparsine-api-seven` et le domaine `atelierparsine.utachi.website` appartiennent à un autre compte : ils ne sont plus maintenus.
 
-```bash
-vercel deploy --prod --yes --project atelierparsine-api-seven
-vercel deploy --prod --yes --project atelierparsine-eight
-```
+### Accès administrateur
+
+- Le mot de passe admin **n'est pas** dans le dépôt. Il est défini lors du `seed` par la variable `ADMIN_PASSWORD` (`ADMIN_PASSWORD='…' npm run seed`).
+- En cas d'oubli, `POST /api/auth/forgot-password` avec l'email admin ne renvoie **aucun lien** (protection anti-usurpation). Pour récupérer l'accès, renvoyer la requête avec l'en-tête `x-admin-recovery-key: <ADMIN_RECOVERY_KEY>` ; le lien de réinitialisation est alors affiché.
 
 ---
 
@@ -169,7 +170,7 @@ vercel deploy --prod --yes --project atelierparsine-eight
 docker compose up -d postgres        # optionnel : base locale
 cd server
 cp .env.example .env                 # URL Neon ou localhost
-npm install && npm run prisma:generate && npm run prisma:deploy && npm run seed
+npm install && npm run prisma:generate && npm run prisma:deploy && ADMIN_PASSWORD='mot-de-passe-admin' npm run seed
 npm run dev
 # autre terminal
 cd client && cp .env.example .env && npm install && npm run dev
