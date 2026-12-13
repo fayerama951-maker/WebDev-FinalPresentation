@@ -1,6 +1,6 @@
 # AtelierParsine · boutique de choux et tiramisus
 
-Application web fullstack pour la boulangerie **AtelierParsine** : vitrine chaleureuse, catalogue, animation « éclatée » des couches, comptes clients, panier par utilisateur, commandes, espace administrateur, et parcours « mot de passe oublié » pour la démonstration.
+Application web fullstack pour la boulangerie **AtelierParsine** : vitrine chaleureuse, catalogue, animation « éclatée » des couches, comptes clients, panier par utilisateur, commandes, espace administrateur, et parcours « mot de passe oublié » pour la démonstration. 
 
 **🌐 Application en ligne : https://atelierparsine.utachi.website**  
 **📦 Dépôt GitHub : https://github.com/utachicodes/atelierparsine**
