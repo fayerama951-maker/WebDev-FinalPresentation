@@ -16,7 +16,6 @@ export const app = express();
 // Sécurité de base : en-têtes HTTP protecteurs + origines autorisées.
 app.use(helmet());
 const allowedOrigins = [
-  'https://atelierparsine-eight.vercel.app',
   'http://localhost:5173',
   ...(process.env.CLIENT_URL ? process.env.CLIENT_URL.split(',') : []),
 ];
