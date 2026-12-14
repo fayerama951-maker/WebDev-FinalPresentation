@@ -156,7 +156,7 @@ AdjaProject/
 
 Les deux projets sont reliés au dépôt GitHub (`rootDirectory` : `client` et `server`) : **chaque push sur `main` redéploie le front et l'API**. Les autres branches produisent des déploiements de prévisualisation.
 
-> ⚠️ Les anciens projets `atelierparsine-eight` / `atelierparsine-api-seven` et le domaine `atelierparsine.utachi.website` appartiennent à un autre compte : ils ne sont plus maintenus.
+
 
 ### Accès administrateur
 
