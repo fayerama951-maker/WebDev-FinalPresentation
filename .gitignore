@@ -9,3 +9,6 @@ coverage/
 
 .vercel
 
+# Support de préparation personnel : gardé localement, pas publié sur GitHub.
+PRESENTATION_GUIDE.md
+

@@ -4,7 +4,7 @@ Application web fullstack pour la boulangerie **AtelierParsine** : vitrine chale
 
 **🌐 Application en ligne :** https://atelierparsine-web.vercel.app  
 
-> 🎤 **Soutenance / presentation prep :** [`PRESENTATION_GUIDE.md`](./PRESENTATION_GUIDE.md) (explanations, likely questions, demo script) · [`CODE_WALKTHROUGH.md`](./CODE_WALKTHROUGH.md) (fichier par fichier, en français).
+> 📄 **Walkthrough code (fichier par fichier) :** [`CODE_WALKTHROUGH.md`](./CODE_WALKTHROUGH.md)
 
 > **Langue :** interface en français (détails des couches aussi en anglais) · **Prix :** FCFA · **Charte :** violet clair & blanc.
 
